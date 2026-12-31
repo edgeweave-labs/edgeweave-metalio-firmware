@@ -1,6 +1,6 @@
 # EdgeWeave for Metalio E-Ink 4 (unofficial)
 
-This GitHub pre-release is available from its versioned release page. The device’s Settings › Update screen looks for the latest full GitHub release.
+This firmware is a preview. Once this repository is public, the device’s Settings › Update screen checks GitHub’s Latest release for updates.
 
 Still unverified on hardware for this preview: network borrowing over USB, Hub OTA, and the Hub tab in the USB updater on macOS.
 

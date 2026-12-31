@@ -1,6 +1,6 @@
 # EdgeWeave for Metalio E-Ink 4（非官方）
 
-這是 GitHub Pre-release，可從指定版本的發布頁下載。裝置的「設定 › 更新」查找 GitHub 最新的正式 Release。
+這是韌體預覽版。此儲存庫公開後，裝置的「設定 › 更新」會查詢 GitHub 的最新發布版本。
 
 此預覽版尚未實機驗證 USB 借網、Hub OTA，以及 macOS 上 USB 更新頁的 Hub 分頁。
 
