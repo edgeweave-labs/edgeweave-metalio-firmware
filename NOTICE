@@ -1,0 +1,9 @@
+Required Notice: Copyright 2026 EdgeWeave Labs (https://github.com/edgeweave-labs/edgeweave-metalio-firmware)
+
+EdgeWeave for Metalio E-Ink 4 (unofficial) is licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
+Commercial use needs a separate license from EdgeWeave Labs.
+
+Material of other authors keeps its own license; see THIRD-PARTY-NOTICES.txt.
+The EdgeWeave SDK, BorrowLink and Molt, which are part of the firmware, are separate works under the Apache License 2.0.
+
+Metalio E-Ink 4 is a product of its manufacturer. This firmware is not made, checked or supported by the manufacturer.
