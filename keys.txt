@@ -1,4 +1,4 @@
 # The public keys of the releases: uncompressed P-256 points, 65 bytes in hex. The device has the same two in its firmware.
 # main signs the releases; spare is kept apart and takes over when main is lost or was used by somebody else.
 main 0467aeabca66ab69cc17a4225457477e90b360fa7e8790571102a096d766b2d3fec9d4979580a2e1d2bc0b88fdc9c725e2eb4d6c57ced2a4f67721e6aacc45c4e0
-spare 04167b450df1e7dd0e5de1cf502e43ed07922710901647fc01c40d447d11a47bf579efdf116e0a8cad42fd803aeb72868aa6951c58da1da0f1699d3f3456197b3e
+spare 04822c7d25a18c9510dfd788d935f38fc8a3481ad25c4766d55656901f59c5092425eabc455d0d7ad0b7f7ef1afbbc946284db9a32cc1c77e3295fbe01099e950d

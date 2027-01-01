@@ -1,8 +1,6 @@
 # EdgeWeave for Metalio E-Ink 4 (unofficial)
 
-This firmware is a preview. Once this repository is public, the device’s Settings › Update screen checks GitHub’s Latest release for updates.
-
-Still unverified on hardware for this preview: network borrowing over USB, Hub OTA, and the Hub tab in the USB updater on macOS.
+The latest version of this preview has not been verified on a real device yet; it has only passed automated tests and simulation.
 
 [繁體中文](README.zh-TW.md)
 
@@ -34,6 +32,8 @@ the libraries it is built on have: the [EdgeWeave SDK](https://github.com/edgewe
 
 There is no warranty; see [LICENSE](LICENSE). A failed update goes back by itself (below), but you install at your own risk.
 
+In v0.3.25, if both Internet checks fail while Wi-Fi has an IP, a new app request can use available 4G or a borrowed link when a request to the same URL hit a transport error on that Wi-Fi connection less than 15 seconds ago. Other destinations still use Wi-Fi. When Wi-Fi has no IP, the usual borrowing rules apply.
+
 ## Install an update
 
 On the device: **設定** (Settings), then **更新** (Update). The device looks for a newer version, shows it, downloads it and starts it again.
@@ -54,6 +54,8 @@ A release has these files:
 |---|---|
 | `metalio-e-ink4-v<version>.bin` | The image |
 | `metalio-e-ink4.release` | A signed text file: board, version, size, SHA-256 and address of the image, and the commits it was built from |
+| `metalio-e-ink4.first` | Signed text: the four files of a first installation, with the place, size and SHA-256 of each |
+| `metalio-e-ink4-v<version>-bootloader.bin`, `-partitions.bin`, `-otadata.bin` | The boot program, the partitions and the blank boot records of a first installation; an update does not need them |
 | `SHA256SUMS` | The SHA-256 of every other file |
 | `LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES.txt` | The terms; pass them on together with an image |
 
@@ -84,7 +86,7 @@ Going back to the system of the manufacturer needs a copy of that system and a c
 
 ## Privacy
 
-The images contain no Wi-Fi names, passwords, keys or addresses of anybody's Hub. To look for an update the device asks github.com, which sees the address of your network, as with every download. The device sends no other data to us.
+The images contain no Wi-Fi names, passwords, keys or addresses of anybody's Hub. To look for an update the device asks github.com, which sees the address of your network, as with every download. On Wi-Fi, the device also checks from time to time whether the Internet can be reached: each check sends one HTTPS HEAD request with no app data to each of two public addresses, `www.google.com` (Google) and `cp.cloudflare.com` (Cloudflare). They see the address of your network too. The device sends no other data to us.
 
 ## License
 

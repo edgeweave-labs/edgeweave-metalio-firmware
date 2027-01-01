@@ -1,8 +1,6 @@
 # EdgeWeave for Metalio E-Ink 4（非官方）
 
-這是韌體預覽版。此儲存庫公開後，裝置的「設定 › 更新」會查詢 GitHub 的最新發布版本。
-
-此預覽版尚未實機驗證 USB 借網、Hub OTA，以及 macOS 上 USB 更新頁的 Hub 分頁。
+最新的這一版預覽還沒有在實機上驗證，只通過自動測試與模擬。
 
 [English](README.md)
 
@@ -34,6 +32,8 @@
 
 不提供任何保證，見 [LICENSE](LICENSE)。更新失敗會自己退回（見下方），但安裝的風險由你自己承擔。
 
+v0.3.25 中，Wi-Fi 已取得 IP、兩個外網探測都失敗時，若 App 對某個網址的 Wi-Fi 傳輸失敗，15 秒內在同一條 Wi-Fi 連線上再次請求該網址，才會改用可用的 4G 或借網路。其他目的地仍走 Wi-Fi。Wi-Fi 沒有取得 IP 時，沿用原本的借網規則。
+
 ## 安裝更新
 
 在裝置上打開「設定」›「更新」。裝置會找新版本、顯示版號、下載，然後重新開機。電量要高於 30%，或插著電源線。
@@ -53,6 +53,8 @@
 |---|---|
 | `metalio-e-ink4-v<版號>.bin` | 映像 |
 | `metalio-e-ink4.release` | 簽過的文字檔：板子、版號、映像的大小、SHA-256、網址，以及用哪些提交建置的 |
+| `metalio-e-ink4.first` | 簽過的文字檔：第一次安裝要寫的四個檔案，各自的位置、大小、SHA-256 |
+| `metalio-e-ink4-v<版號>-bootloader.bin`、`-partitions.bin`、`-otadata.bin` | 第一次安裝用的開機程式、分割表和空白的開機紀錄；更新用不到 |
 | `SHA256SUMS` | 其他每個檔案的 SHA-256 |
 | `LICENSE`、`NOTICE`、`THIRD-PARTY-NOTICES.txt` | 使用條款；轉給別人時要和映像一起附上 |
 
@@ -83,7 +85,7 @@ python3 verify.py metalio-e-ink4.release metalio-e-ink4-v<版號>.bin
 
 ## 隱私
 
-映像裡沒有任何人的 Wi-Fi 名稱、密碼、金鑰或 Hub 位址。裝置找更新時會連到 github.com，對方看得到你的網路位址，和一般下載一樣。裝置不會另外傳資料給我們。
+映像裡沒有任何人的 Wi-Fi 名稱、密碼、金鑰或 Hub 位址。裝置找更新時會連到 github.com，對方看得到你的網路位址，和一般下載一樣。連上 Wi-Fi 後，裝置還會不定時確認外網通不通：每次向兩個公開網址 `www.google.com`（Google）和 `cp.cloudflare.com`（Cloudflare）各送一個不帶任何 App 資料的連線測試（HTTPS HEAD 請求）。這兩個網站同樣看得到你的網路位址。裝置不會另外傳資料給我們。
 
 ## 授權
 
